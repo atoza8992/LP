@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden; /* keep hearts visible vertically */
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: "Poppins", sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  #bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: url('LP.jpg') no-repeat center center/cover;
+    opacity: 0;
+    transition: opacity 4s ease-in-out;
+    z-index: -1;
+  }
+
+  #heartBtn {
+    background: none;
+    border: none;
+    font-size: 4rem;
+    color: #ff4d79;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    outline: none;
+    position: relative;
+    z-index: 10;
+  }
+
+  #heartBtn:active {
+    transform: scale(0.9);
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+  }
+
+  #proposal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: 20%;
+  }
+
+  .line {
+    display: none;
+    font-size: 2rem;
+    opacity: 0;
+    animation: fadeInText 2s ease forwards;
+    text-shadow: 0 0 15px #ff69b4;
+  }
+
+  @keyframes fadeInText {
+    0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  #finalLine {
+    display: none;
+    font-size: 2.8rem;
+    color: #fff0f5;
+    text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff1493;
+    animation: heartbeat 1.5s infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 15px #ff69b4; }
+    50% { transform: scale(1.2); text-shadow: 0 0 30px #ff1493, 0 0 50px #ff85a2; }
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 18px;
+    animation: float 5s linear infinite;
+    z-index: 5;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    #heartBtn { font-size: 3.5rem; }
+    .line { font-size: 1.4rem; }
+    #finalLine { font-size: 2rem; }
+    #proposal { bottom: 10%; }
+  }
+
+  @media (max-height: 500px) {
+    #proposal { bottom: 5%; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+
+<button id="heartBtn" type="button" aria-label="Click to see surprise">💖</button>
+
+<div id="proposal">
+  <div class="line" id="line1">Loveee UUuuuuuu chikkoo..❤️</div>
+  <div class="line" id="line2">Our souls connected beyond time 🕸️</div>
+  <div class="line" id="line3">My heartbeat whispers your name Rubyyyyy..😘🎡</div>
+  <div class="line" id="line4">🫂Forever & Always — It’s Us 💫</div>
+  <div id="finalLine">Siva🖤 ∞ Rubyy🩵 </div>
+</div>
+
+<audio id="bgMusic" src="LP.mp3" preload="auto" playsinline></audio>
+
+<script>
+  const heartBtn = document.getElementById('heartBtn');
+  const bg = document.getElementById('bg');
+  const music = document.getElementById('bgMusic');
+  const lines = document.querySelectorAll('.line');
+  const finalLine = document.getElementById('finalLine');
+
+  heartBtn.addEventListener('click', () => {
+    heartBtn.style.display = 'none';
+    bg.style.opacity = '1';
+
+    // Attempt to play music after click (browsers allow this)
+    setTimeout(() => {
+      music.play().catch(err => console.log("Audio play blocked:", err));
+    }, 800);
+
+    showLines();
+    createHearts();
+  });
+
+  function showLines() {
+    lines.forEach((line, index) => {
+      setTimeout(() => {
+        line.style.display = 'block';
+      }, index * 2500);
+    });
+
+    // show final line after all previous lines
+    setTimeout(() => {
+      finalLine.style.display = 'block';
+    }, lines.length * 2600 + 500);
+  }
+
+  function createHearts() {
+    const colors = ['#ff6b81', '#ffb6c1', '#ff69b4', '#ff1493', '#ff85a2', '#ffa07a', '#ffc0cb'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '🩵';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 180);
+  }
+</script>
+
+</body>
+</html>
